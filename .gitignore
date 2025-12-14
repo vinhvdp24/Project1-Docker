@@ -8,3 +8,8 @@
 
 # Lock file (tùy chọn nhưng nên có)
 package-lock.json
+
+# IDE and Gemini-specific files
+.vscode/
+GEMINI.md
+tự/

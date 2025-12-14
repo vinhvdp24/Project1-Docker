@@ -1,0 +1,31 @@
+# Version của cú pháp docker-compose
+version: '3.8'
+
+# Định nghĩa các dịch vụ (container)
+services:
+  # Dịch vụ Backend
+  backend:
+    # Build image từ Dockerfile trong thư mục ./backend
+    build: ./backend
+    ports:
+      # Ánh xạ cổng 10001 của máy thật vào cổng 10000 của container
+      - "10001:10000"
+    volumes:
+      # Gắn một volume tên là 'backend-data' vào thư mục /app của container.
+      # Điều này giúp lưu trữ file database.sqlite bền bỉ.
+      # Lần đầu chạy, Docker sẽ sao chép code từ image vào volume này.
+      - backend-data:/app
+
+  # Dịch vụ Frontend
+  frontend:
+    build: ./frontend
+    ports:
+      # Ánh xạ cổng 8080 của máy thật vào cổng 80 của container
+      - "8080:80"
+    # Frontend cần backend khởi động xong để có thể gọi API
+    depends_on:
+      - backend
+
+# Khai báo các volume được đặt tên
+volumes:
+  backend-data:
